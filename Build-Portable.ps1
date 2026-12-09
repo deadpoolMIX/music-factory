@@ -12,7 +12,7 @@ $dist = Join-Path $workspace 'dist'
 $null = New-Item -ItemType Directory -Force -Path $downloads, $portable, $dist
 
 function Get-ReleaseAsset {
-    param([string]$Url, [string]$Checksum)
+    param([string]$Url, [string]$Checksum, [string]$FallbackUrl)
 
     $name = Split-Path -Leaf $Url
     $cached = Join-Path $downloads $name
@@ -22,7 +22,13 @@ function Get-ReleaseAsset {
 
     Write-Host "下载 $name"
     $partial = Join-Path $staging $name
-    Invoke-WebRequest -Uri $Url -OutFile $partial -TimeoutSec 120
+    try {
+        Invoke-WebRequest -Uri $Url -OutFile $partial -TimeoutSec 120
+    }
+    catch {
+        if (!$FallbackUrl) { throw }
+        Invoke-WebRequest -Uri $FallbackUrl -OutFile $partial -TimeoutSec 120
+    }
     if ((Get-FileHash -LiteralPath $partial).Hash -ne $Checksum) {
         throw "$name 的 SHA-256 校验失败。"
     }
@@ -37,8 +43,9 @@ $ncmZip = Get-ReleaseAsset `
     'https://github.com/taurusxin/ncmdump/releases/download/1.5.1/ncmdump-1.5.1-windows-amd64.zip' `
     'bb849221c06b8fdbff42aefb86baea9c07256568658d80f4be72a39a2a1632dc'
 $ffmpegZip = Get-ReleaseAsset `
-    'https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-11-20-12-40/ffmpeg-n8.1.3-39-g660b5aa7db-win64-lgpl-shared-8.1.zip' `
-    'bf6109642e7da71905cadcb0b8dbab8c2a0a72f8a1a4c88c2dbcda771aa358cd'
+    'https://github.com/deadpoolMIX/music-factory/releases/download/v1.0.0/ffmpeg-n8.1.4-6-gb017be31ff-win64-lgpl-shared-8.1.zip' `
+    '9ad71ca0c687150d5fd831acd5a775722d8824f531fbdb84e2bea47bf06fbb33' `
+    'https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-08-12-40/ffmpeg-n8.1.4-6-gb017be31ff-win64-lgpl-shared-8.1.zip'
 
 dotnet publish (Join-Path $workspace 'MusicFactory.csproj') -c Release -r win-x64 --self-contained `
     -p:DebugType=None -p:DebugSymbols=false -p:SatelliteResourceLanguages=zh-Hans -o $portable

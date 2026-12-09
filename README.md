@@ -47,7 +47,7 @@ pwsh -File .\Build-Portable.ps1
 
 
 - yt-dlp 2026.10.26。此 Windows 发行可执行文件含 PyInstaller 和上游打包的依赖，整包采用 GPL-3.0-or-later。 [对应源代码及打包说明](https://github.com/yt-dlp/yt-dlp/tree/2026.10.26#licensing)
-- FFmpeg 和 ffprobe。使用 8.1 分支的 Windows x64 LGPL 动态链接构建，版本为 `n8.1.3-39-g660b5aa7db`。 [对应 FFmpeg 源码](https://github.com/FFmpeg/FFmpeg/tree/660b5aa7db) · [上游二进制发布](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-11-20-12-40) · [构建脚本](https://github.com/FFmpeg-Builds/FFmpeg-Builds)
+- FFmpeg 和 ffprobe。使用 8.1 分支的 Windows x64 LGPL 动态链接构建，版本为 `n8.1.4-6-gb017be31ff`。构建脚本优先从本项目的 Release 获取固定版本，避免上游清理每日构建后无法重建。 [对应 FFmpeg 源码](https://github.com/FFmpeg/FFmpeg/tree/b017be31ff) · [固定版本归档](https://github.com/deadpoolMIX/music-factory/releases/download/v1.0.0/ffmpeg-n8.1.4-6-gb017be31ff-win64-lgpl-shared-8.1.zip) · [构建脚本](https://github.com/FFmpeg-Builds/FFmpeg-Builds)
 - ncmdump 1.5.1。程序调用上游 Windows CLI。 [对应源代码与依赖清单](https://github.com/taurusxin/ncmdump/tree/1.5.1) · [二进制发布](https://github.com/taurusxin/ncmdump/releases/tag/1.5.1)
 - TagLibSharp 2.3.0。作为独立 DLL 随包分发，许可证为 LGPL-2.1-or-later。 [对应源代码](https://github.com/mono/taglib-sharp/tree/TaglibSharp-2.3.0.0)
 - Playwright for .NET 1.65.1。用于在本机 Edge 或 Chrome 中开启临时抖音游客会话。 [对应源码](https://github.com/microsoft/playwright-dotnet/tree/v1.65.1)
